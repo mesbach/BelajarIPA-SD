@@ -95,5 +95,6 @@ steps:[
 {title:'Sabuk asteroid',text:'Di antara Mars dan Jupiter ada banyak batu angkasa kecil yang disebut asteroid.',fact:'Urutan planet: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.',focus:['belt']}],
 quiz:{q:'Planet manakah yang kita tinggali?',o:['Mars','Bumi','Venus'],a:1}};
 
-window.DIORAMAS=D;
+window.DIORAMAS=Object.assign(window.DIORAMAS||{},D);
+window.DH={W,sun,cloud,tree};
 })();
