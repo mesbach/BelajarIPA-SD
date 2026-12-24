@@ -21,14 +21,17 @@ function grade(n){
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>diorama(b.dataset.d,n));
 }
 
+// Diorama yang menomori data-step mulai 1 untuk langkah pertama (bukan 0).
+const ONE_BASED=['wujud-benda','bunyi','cahaya-bayangan','pencernaan','gunung-api','pernapasan-darah','kalor','fase-bulan','pewarisan-sifat','listrik'];
+
 function diorama(id,backGrade){
-  const d=DIORAMAS[id];let i=0,inQuiz=false,done=false;
+  const d=DIORAMAS[id];const base=ONE_BASED.includes(id)?1:0;let i=0,inQuiz=false,done=false;
   app.innerHTML=`<button class="btn alt back">← Kelas ${backGrade}</button><h1>${d.icon} ${d.title}</h1>
   <div class="stage"><div class="scene">${d.svg}</div><div class="panel" id="panel"></div></div>`;
   app.querySelector('.back').onclick=()=>grade(backGrade);
   const svg=app.querySelector('svg'),panel=document.getElementById('panel');
   function draw(){
-    svg.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('hide',+e.dataset.step>i));
+    svg.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('hide',+e.dataset.step>i+base));
     svg.querySelectorAll('.pulse-focus').forEach(e=>e.classList.remove('pulse-focus','pulse'));
     if(!inQuiz){const s=d.steps[i];
       s.focus.forEach(f=>{const e=svg.querySelector('#'+f);if(e)e.classList.add('pulse','pulse-focus')});
